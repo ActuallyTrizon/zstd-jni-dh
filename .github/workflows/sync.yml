@@ -37,3 +37,7 @@ jobs:
           branch: master
           directory: '.'
           repository: ${{ github.repository }}
+          
+      - name: Run build after sync
+        uses: ./.github/workflows/build.yml
+        
