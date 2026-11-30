@@ -8,7 +8,7 @@ on:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    
+
     permissions:
       contents: write
 
@@ -28,7 +28,7 @@ jobs:
           git remote add upstream https://github.com/luben/zstd-jni.git
           git fetch upstream
           git checkout master
-          git merge upstream/master --no-edit || echo "Merge conflict detected"
+          git merge upstream/master --no-edit
 
       - name: Push
         uses: ad-m/github-push-action@master
@@ -37,7 +37,7 @@ jobs:
           branch: master
           directory: '.'
           repository: ${{ github.repository }}
-          
-      - name: Run build after sync
-        uses: ./.github/workflows/build.yml
-        
+
+  build:
+    needs: sync
+    uses: ./.github/workflows/build.yml

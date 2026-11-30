@@ -42,3 +42,6 @@ jobs:
           name: zstd-jni
           path: "target/*.aar"
           if-no-files-found: error
+  nightly:
+    needs: android
+    uses: ./.github/workflows/nightly.yml
