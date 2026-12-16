@@ -40,4 +40,8 @@ jobs:
 
   build:
     needs: sync
+    permissions:
+      contents: write
     uses: ./.github/workflows/build.yml
+    with:
+      publish: true

@@ -1,15 +1,15 @@
 name: Nightly
 
 on:
-  workflow_run:
-    workflows: ["Build AAR"]
-    types:
-      - completed
   workflow_call:
+    inputs:
+      publish:
+        type: boolean
+        default: false
 jobs:
   publish:
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'master' }}
+    if: ${{ inputs.publish }}
     
     permissions:
       contents: write
@@ -22,8 +22,6 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           name: zstd-jni
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
           path: target/
 
       - name: Check Nightly

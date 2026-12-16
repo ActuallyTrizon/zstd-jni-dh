@@ -4,7 +4,15 @@ on:
   pull_request:
   push:
   workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        default: false
   workflow_call:
+    inputs:
+      publish:
+        type: boolean
+        default: false
 
 jobs:
   android:
@@ -44,4 +52,8 @@ jobs:
           if-no-files-found: error
   nightly:
     needs: android
+    permissions:
+      contents: write
     uses: ./.github/workflows/nightly.yml
+    with:
+      publish: ${{ inputs.publish || (github.event_name == 'push' && github.ref == 'refs/heads/master') }}
